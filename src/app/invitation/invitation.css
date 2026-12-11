@@ -183,3 +183,90 @@
 @media (prefers-reduced-motion: reduce) {
   .day-map:hover, .day-map:focus-visible { transform: none; }
 }
+.music-player {
+  position: fixed; left: -300px; bottom: 0;
+  width: 200px; height: 200px; overflow: hidden;
+  pointer-events: none; opacity: 0;
+}
+.music-toggle {
+  position: fixed; z-index: 50;
+  right: calc(16px + env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; padding: 0;
+  color: #f2e6d5; background: #4c1012;
+  border: 1px solid #b89b74;
+  font-family: "Times New Roman", Times, serif;
+  box-shadow: 0 2px 10px rgb(0 0 0 / .35);
+  cursor: pointer;
+}
+.music-toggle:hover { color: #b89b74; }
+.music-toggle:focus-visible { outline: 2px solid #b89b74; outline-offset: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .music-toggle[data-playing="true"] { animation: music-pulse 2.4s ease-in-out infinite; }
+}
+@keyframes music-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.06); opacity: .85; }
+}
+/* Premium refinement + mobile */
+.invitation {
+  --gold: #b89b74; --gold-dark: #6f5430;
+  --space-s: clamp(16px, 2vw, 28px); --space-m: clamp(32px, 4vw, 56px); --space-l: clamp(56px, 7vw, 112px);
+  overflow-x: clip;
+}
+.invitation :is(h2, .address-note, .farewell-message, .lake-message) { text-wrap: balance; }
+.address-note, .farewell-message { max-width: 36ch; margin-inline: auto; }
+.formal, .day, .farewell { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+.formal::after, .farewell::before {
+  content: ""; display: block; width: min(220px, 50%); height: 9px; margin: var(--space-m) auto 0;
+  background:
+    linear-gradient(var(--gold), var(--gold)) left center / calc(50% - 10px) 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right center / calc(50% - 10px) 1px no-repeat,
+    linear-gradient(45deg, transparent 45%, var(--gold) 45% 55%, transparent 55%) center / 9px 9px no-repeat;
+  opacity: .8;
+}
+.farewell::before { margin: 0 auto var(--space-s); }
+.portrait { filter: drop-shadow(0 10px 18px #1a030455); }
+.day { position: relative; padding-block: var(--space-l); }
+.day::before { content: ""; position: absolute; inset: clamp(10px, 1.4vw, 20px); border: 1px solid #b89b7499; pointer-events: none; }
+.day-schedule { max-width: 34rem; justify-self: center; width: 100%; }
+.day h2 { text-transform: none; line-height: 1.15; }
+.day-map svg { filter: drop-shadow(0 8px 16px #4c101222); }
+.invitation .address-button {
+  display: inline-flex; align-items: center; min-height: 44px;
+  border: 1px solid var(--gold); background: transparent; color: var(--ivory);
+  letter-spacing: .2em; text-transform: uppercase; font-size: clamp(.8rem, 1vw, 1rem);
+  transition: background-color .3s, color .3s, transform .3s;
+}
+.invitation .address-button:hover { background: var(--gold); color: var(--wine); }
+.return-link { display: inline-flex; align-items: center; min-height: 44px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait, .formal h2, .address-note, .day-schedule, .day-map, .farewell > * {
+      animation: reveal-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
+    }
+  }
+}
+@keyframes reveal-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+  .lake { height: max(100svh, 560px, 150vw); }
+  .stationery { width: min(86vw, 420px); }
+  .lake-message { font-size: clamp(15px, 4vw, 18px); bottom: 5%; }
+  .dateline { font-size: clamp(14px, 3.6vw, 18px); }
+  .wedding-countdown { flex-wrap: wrap; max-width: 100%; }
+  .wedding-countdown span { min-width: 0; flex: 1 1 22%; font-size: 11px; }
+  .invitation img { max-width: 100%; }
+  .day { padding: 64px 24px 72px; gap: 40px; }
+  .day-time, .day-map-caption { font-size: 14px; }
+  .day-event { font-size: 19px; }
+  .day-place, .farewell-message { font-size: 16px; }
+  .signoff, .return-link { font-size: 14px; }
+  .formal { padding-bottom: 96px; }
+  .invitation .farewell { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 400px) {
+  .stationery { width: 90vw; }
+  .formal, .day { padding-inline: 16px; }
+  .wedding-countdown strong { font-size: 24px; }
+}

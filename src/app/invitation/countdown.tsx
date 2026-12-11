@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-// Midnight in Lyon on the wedding date (Central European Summer Time).
-const wedding = Date.parse("2027-01-25T00:00:00+01:00");
+// Midnight in Avittathur on the wedding date (India Standard Time).
+const wedding = Date.parse("2027-01-25T00:00:00+05:30");
 const units = ["Days", "Hours", "Minutes", "Seconds"];
 
 export default function Countdown() {
@@ -20,7 +20,7 @@ export default function Countdown() {
     Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
     Math.floor(seconds / 60) % 60, seconds % 60,
   ];
-  return <div className="wedding-countdown" role="timer" aria-label="Time until our wedding in Lyon">
+  return <div className="wedding-countdown" role="timer" aria-label="Time until our wedding in Avittathur">
     {units.map((unit, i) => <span key={unit}><strong>{values[i]?.toString().padStart(2, "0") ?? "––"}</strong>{unit}</span>)}
   </div>;
 }
