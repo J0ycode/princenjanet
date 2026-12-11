@@ -19,7 +19,7 @@ export default function Envelope() {
         <button type="button" className="open-envelope" onClick={() => setOpen(true)}>
           <span className="tap-prompt">Tap the envelope to open</span>
         </button>}
-      <span className="accessible-copy" role="status">{open && "Save the date. Prince and Janet, 12 July 2027, Lyon, France."}</span>
+      <span className="accessible-copy" role="status">{open && "Save the date. Prince and Janet, 25 January 2027, Lyon, France."}</span>
     </div>
   );
 }

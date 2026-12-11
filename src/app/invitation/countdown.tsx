@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 // Midnight in Lyon on the wedding date (Central European Summer Time).
-const wedding = Date.parse("2027-07-12T00:00:00+02:00");
+const wedding = Date.parse("2027-01-25T00:00:00+01:00");
 const units = ["Days", "Hours", "Minutes", "Seconds"];
 
 export default function Countdown() {

@@ -161,3 +161,25 @@
   html:has(.invitation) { scroll-behavior: auto; }
   .invitation *, .invitation *::before, .invitation *::after { transition: none; animation: none; }
 }
+.day {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center;
+  padding: 6vw 8vw; background: var(--ivory) url("/wedding/paper.webp") center / cover; color: var(--wine); font-family: "Times New Roman", Times, serif;
+  border-top: 1px solid #b89b7455;
+}
+.day h2 { margin: .6rem 0 1.4rem; font-weight: normal; font-size: max(1.6rem, 2.6vw); letter-spacing: .06em; }
+.day-list { list-style: none; margin: 0; padding: 0; }
+.day-list li { display: grid; gap: .2rem; padding: 1rem 0; border-top: 1px solid #b89b7455; }
+.day-time { color: #6f5430; text-transform: uppercase; letter-spacing: .14em; font-size: max(.95rem, 1.2vw); }
+.day-event { font-size: max(1.15rem, 1.6vw); }
+.day-place { font-style: italic; font-size: max(1rem, 1.25vw); opacity: .85; }
+.day-map { display: block; color: var(--wine); text-decoration: none; text-align: center; transition: transform .3s, opacity .3s; }
+.day-map svg { display: block; width: 100%; height: auto; }
+.day-map-caption { display: block; margin-top: .6rem; color: #6f5430; text-transform: uppercase; letter-spacing: .14em; font-size: max(.85rem, 1vw); }
+.day-map:hover, .day-map:focus-visible { transform: translateY(-3px); opacity: .92; }
+.day-map:focus-visible { outline: 2px solid var(--wine); outline-offset: 6px; }
+@media (max-width: 640px) {
+  .day { grid-template-columns: 1fr; padding: 12vw 6vw; gap: 10vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-map:hover, .day-map:focus-visible { transform: none; }
+}
