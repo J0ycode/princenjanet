@@ -270,3 +270,6 @@
   .formal, .day { padding-inline: 16px; }
   .wedding-countdown strong { font-size: 24px; }
 }
+html.invitation-locked, html.invitation-locked body { overflow: hidden; overscroll-behavior: none; }
+html.invitation-locked body { touch-action: none; }
+html.invitation-locked .open-envelope, html.invitation-locked .music-toggle { touch-action: manipulation; }

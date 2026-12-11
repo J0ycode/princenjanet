@@ -12,6 +12,7 @@ interface YTPlayer {
   mute(): void;
   unMute(): void;
   destroy(): void;
+  getPlayerState(): number;
 }
 
 interface YTNamespace {
@@ -72,21 +73,28 @@ export default function Music() {
 
   useEffect(() => {
     let cancelled = false;
-    let requested = false;
-    const start = () => {
+    let checkTimer: number | undefined;
+    const play = () => {
       wantPlayRef.current = true;
-      if (!requested) {
-        requested = true;
-        createPlayer();
-      }
       const p = playerRef.current;
       if (p && readyRef.current) {
         if (mutedRef.current ?? readStoredMuted()) p.mute(); else p.unMute();
         p.playVideo();
       }
     };
+    const removeGestureListeners = () => {
+      document.removeEventListener("pointerdown", onGesture);
+      document.removeEventListener("keydown", onGesture);
+    };
+    function onGesture() {
+      removeGestureListeners();
+      play();
+    }
+    document.addEventListener("pointerdown", onGesture);
+    document.addEventListener("keydown", onGesture);
+    document.addEventListener("invitation:open", play);
 
-    const createPlayer = () => loadApi().then((YT) => {
+    loadApi().then((YT) => {
       if (cancelled || !hostRef.current) return;
       playerRef.current = new YT.Player(hostRef.current, {
         host: "https://www.youtube-nocookie.com",
@@ -97,7 +105,10 @@ export default function Music() {
         events: {
           onReady: () => {
             readyRef.current = true;
-            if (wantPlayRef.current) start();
+            if (wantPlayRef.current || !readStoredMuted()) play();
+            checkTimer = window.setTimeout(() => {
+              if (playerRef.current?.getPlayerState() === YT.PlayerState.PLAYING) removeGestureListeners();
+            }, 1000);
           },
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.ENDED) {
@@ -110,18 +121,11 @@ export default function Music() {
       });
     });
 
-    const onFirst = () => {
-      document.removeEventListener("pointerdown", onFirst);
-      document.removeEventListener("keydown", onFirst);
-      start();
-    };
-    document.addEventListener("pointerdown", onFirst);
-    document.addEventListener("keydown", onFirst);
-
     return () => {
       cancelled = true;
-      document.removeEventListener("pointerdown", onFirst);
-      document.removeEventListener("keydown", onFirst);
+      window.clearTimeout(checkTimer);
+      removeGestureListeners();
+      document.removeEventListener("invitation:open", play);
       playerRef.current?.destroy();
       playerRef.current = null;
       readyRef.current = false;
