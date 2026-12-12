@@ -129,7 +129,7 @@ export default function Invitation() {
         </div>
         <div className="venue">
         <h3 className="venue-title">Our wedding venue</h3>
-        <a className="day-map" href="https://www.google.com/maps/search/?api=1&query=10.329921925210506%2C76.23976679932932" target="_blank" rel="noopener noreferrer" aria-label="Open Holy Family Church, Avittathur in Google Maps">
+        <a className="day-map" href="https://maps.app.goo.gl/BGK6ykncc6yJRbpQ8" target="_blank" rel="noopener noreferrer" aria-label="Open Holy Family Church, Avittathur in Google Maps">
           <span className="venue-model">
             <Image src="/wedding/venue-map.webp" alt="Cartoon 3D map: Holy Family Church stands beside the Parish Hall and the LP School, just off the Oorakam road." width={1400} height={1060} unoptimized />
             <svg className="venue-pin" viewBox="0 0 40 52" aria-hidden="true" focusable="false">
