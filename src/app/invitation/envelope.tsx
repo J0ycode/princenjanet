@@ -1,43 +1,69 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
+
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 export default function Envelope() {
-  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (open) return;
-    const root = document.documentElement;
-    const hidden = document.querySelectorAll<HTMLElement>(".invitation > .formal, .invitation > .day, .invitation > .farewell");
-    root.classList.add("invitation-locked");
-    hidden.forEach((el) => { el.inert = true; });
-    window.scrollTo(0, 0);
-    return () => {
-      root.classList.remove("invitation-locked");
-      hidden.forEach((el) => { el.inert = false; });
+    const el = ref.current;
+    const pin = el?.closest<HTMLElement>(".lake-pin");
+    if (!el || !pin) return;
+    let opened = false;
+    let frame = 0;
+    const announce = () => {
+      if (opened) return;
+      opened = true;
+      el.dataset.open = "true";
     };
-  }, [open]);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      frame = 0;
+      if (reduced.matches) {
+        el.style.removeProperty("--p");
+        pin.style.removeProperty("--p");
+        announce();
+        return;
+      }
+      const distance = pin.offsetHeight - window.innerHeight;
+      const p = distance > 0 ? clamp(-pin.getBoundingClientRect().top / distance) : 1;
+      el.style.setProperty("--p", p.toFixed(4));
+      pin.style.setProperty("--p", p.toFixed(4));
+      el.dataset.flap = p > 0.3 ? "back" : "front";
+      el.dataset.card = p > 0.3 ? "out" : "in";
+      if (p > 0.45) pin.dataset.burst = "true";
+      if (p >= 1) announce();
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    reduced.addEventListener("change", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      reduced.removeEventListener("change", schedule);
+    };
+  }, []);
 
-  const openEnvelope = () => {
-    document.dispatchEvent(new Event("invitation:open"));
-    setOpen(true);
-  };
   return (
-    <div className="stationery" data-open={open}>
+    <div className="stationery" ref={ref} data-open="false" data-flap="front" data-card="in">
       <div className="paper-layers" aria-hidden="true">
         <span className="envelope-lining" />
         <span className="folded-flap" />
-        <Image className="lace" src="/wedding/pj-lace-card.webp" alt="" width={638} height={550} preload unoptimized />
+        <div className="lace">
+          <Image src="/wedding/pj-lace-card-v3.webp" alt="" width={638} height={550} preload unoptimized />
+          <p className="lace-names">Prince &amp; Janat</p>
+          <p className="lace-date">26 January 2027</p>
+        </div>
         <Image className="envelope" src="/wedding/pj-envelope.webp" alt="" width={638} height={765} preload unoptimized />
       </div>
-      {open ? <a className="envelope-link" href="#formal-invitations">
-        <span className="details-caption">View invitation details</span>
-      </a> :
-        <button type="button" className="open-envelope" onClick={openEnvelope}>
-          <span className="tap-prompt">Tap the envelope to open</span>
-        </button>}
-      <span className="accessible-copy" role="status">{open && "Save the date. Prince and Janet, 25 January 2027, Avittathur, Thrissur."}</span>
+      <span className="scroll-cue" aria-hidden="true">Scroll<span className="scroll-cue-arrow">⌄</span></span>
+      <p className="accessible-copy">Save the date. Prince and Janat, 26 January 2027, Avittathur, Thrissur.</p>
     </div>
   );
 }

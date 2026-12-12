@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-const VIDEO_ID = "Ptk_1Dc2iPY";
-const START = 15;
+const VIDEO_ID = "pu_72pd20v8";
+// Looped section of the song, in seconds (1:07 to 1:31).
+const START = 67;
+const END = 91;
 const STORAGE_KEY = "invitation-music-muted";
 
 interface YTPlayer {
@@ -13,6 +15,7 @@ interface YTPlayer {
   unMute(): void;
   destroy(): void;
   getPlayerState(): number;
+  getCurrentTime(): number;
 }
 
 interface YTNamespace {
@@ -27,10 +30,11 @@ interface YTNamespace {
       events: {
         onReady?: () => void;
         onStateChange?: (e: { data: number }) => void;
+        onError?: (e: { data: number }) => void;
       };
     },
   ) => YTPlayer;
-  PlayerState: { ENDED: number; PLAYING: number };
+  PlayerState: { ENDED: number; PLAYING: number; BUFFERING: number };
 }
 
 declare global {
@@ -70,10 +74,17 @@ export default function Music() {
   const [mutedChoice, setMuted] = useState<boolean | null>(null);
   const muted = mutedChoice ?? storedMuted;
   const [playing, setPlaying] = useState(false);
+  // True while the browser is holding sound back until the first tap or key press.
+  const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     let checkTimer: number | undefined;
+    let failed = false;
+    const loopTimer = window.setInterval(() => {
+      const p = playerRef.current;
+      if (p && readyRef.current && p.getCurrentTime() >= END) p.seekTo(START, true);
+    }, 200);
     const play = () => {
       wantPlayRef.current = true;
       const p = playerRef.current;
@@ -82,17 +93,28 @@ export default function Music() {
         p.playVideo();
       }
     };
-    const removeGestureListeners = () => {
-      document.removeEventListener("pointerdown", onGesture);
-      document.removeEventListener("keydown", onGesture);
+    const check = () => {
+      window.clearTimeout(checkTimer);
+      checkTimer = window.setTimeout(() => {
+        const p = playerRef.current;
+        if (!p || !readyRef.current || failed) return;
+        const state = p.getPlayerState();
+        if (state === window.YT?.PlayerState.PLAYING) {
+          setBlocked(false);
+          removeGestureListeners();
+        } else if (state === window.YT?.PlayerState.BUFFERING) check();
+        else setBlocked(true);
+      }, 1000);
     };
-    function onGesture() {
-      removeGestureListeners();
+    // Phones only allow sound from pointerup or touchend, so keep listening until it really plays.
+    const gestures = ["pointerdown", "pointerup", "touchend", "keydown"];
+    const removeGestureListeners = () => gestures.forEach((name) => document.removeEventListener(name, onGesture));
+    function onGesture(event: Event) {
+      if (event.target instanceof Element && event.target.closest(".music-toggle")) return;
       play();
+      check();
     }
-    document.addEventListener("pointerdown", onGesture);
-    document.addEventListener("keydown", onGesture);
-    document.addEventListener("invitation:open", play);
+    gestures.forEach((name) => document.addEventListener(name, onGesture));
 
     loadApi().then((YT) => {
       if (cancelled || !hostRef.current) return;
@@ -106,9 +128,12 @@ export default function Music() {
           onReady: () => {
             readyRef.current = true;
             if (wantPlayRef.current || !readStoredMuted()) play();
-            checkTimer = window.setTimeout(() => {
-              if (playerRef.current?.getPlayerState() === YT.PlayerState.PLAYING) removeGestureListeners();
-            }, 1000);
+            check();
+          },
+          // YouTube refused the song, so stop promising music.
+          onError: () => {
+            failed = true;
+            setBlocked(false);
           },
           onStateChange: (e) => {
             if (e.data === YT.PlayerState.ENDED) {
@@ -116,6 +141,7 @@ export default function Music() {
               playerRef.current?.playVideo();
             }
             setPlaying(e.data === YT.PlayerState.PLAYING);
+            if (e.data === YT.PlayerState.PLAYING) setBlocked(false);
           },
         },
       });
@@ -124,8 +150,8 @@ export default function Music() {
     return () => {
       cancelled = true;
       window.clearTimeout(checkTimer);
+      window.clearInterval(loopTimer);
       removeGestureListeners();
-      document.removeEventListener("invitation:open", play);
       playerRef.current?.destroy();
       playerRef.current = null;
       readyRef.current = false;
@@ -133,7 +159,7 @@ export default function Music() {
   }, []);
 
   const toggle = () => {
-    const next = !muted;
+    const next = blocked ? false : !muted;
     mutedRef.current = next;
     setMuted(next);
     localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
@@ -151,6 +177,7 @@ export default function Music() {
       <div className="music-player" aria-hidden="true">
         <div ref={hostRef} />
       </div>
+      {blocked && !muted && <p className="music-hint">Tap anywhere for music</p>}
       <button
         type="button"
         className="music-toggle"
