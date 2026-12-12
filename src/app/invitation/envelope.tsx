@@ -62,7 +62,9 @@ export default function Envelope() {
       pin.style.setProperty("--p", p.toFixed(4));
       el.dataset.flap = p > 0.3 ? "back" : "front";
       el.dataset.card = p > 0.3 ? "out" : "in";
+      // The poppers fire as the card rises, and reload once the envelope is closed again.
       if (p > 0.45) pin.dataset.burst = "true";
+      else if (p < 0.05) delete pin.dataset.burst;
       if (p >= 1) announce();
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };

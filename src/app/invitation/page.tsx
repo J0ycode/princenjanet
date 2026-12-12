@@ -44,7 +44,7 @@ function Sprig({ className = "sprig" }: { className?: string }) {
 
 const schedule = [
   { time: "2027-01-26T11:30+05:30", label: "11:30 AM", event: "Wedding Ceremony", place: "Holy Family Church, Avittathur", Icon: RingsIcon },
-  { time: "2027-01-26T13:30+05:30", label: "1:30 PM", event: "Lunch", place: "", Icon: LeafMealIcon },
+  { time: "2027-01-26T13:00+05:30", label: "1:00 PM", event: "Lunch", place: "", Icon: LeafMealIcon },
 ];
 
 const GOOGLE_CALENDAR_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Prince+%26+Janat%E2%80%99s+Wedding&dates=20270126T060000Z/20270126T090000Z&location=Holy+Family+Church%2C+Avittathur%2C+Thrissur%2C+Kerala&details=Wedding+ceremony+at+11%3A30+AM+IST%2C+Holy+Family+Church%2C+Avittathur.";
@@ -80,7 +80,11 @@ export default function Invitation() {
           <PhotoWheel />
           <div className="formal-copy">
             <p className="eyebrow formal-eyebrow">The wedding of</p>
-            <h2 className="names foil" id="formal-title">Prince <span className="amp">&amp;</span> Janat</h2>
+            <h2 className="names foil" id="formal-title">
+              <span className="person">Prince <span className="house">CHITTILAPPILY THOMMANA</span></span>{" "}
+              <span className="amp">&amp;</span>{" "}
+              <span className="person">Janat <span className="house">VALLANATTU</span></span>
+            </h2>
             <span className="formal-rule" aria-hidden="true"></span>
             <p className="address-note">We are overjoyed to invite you and your family to the most beautiful occasion of our lives.</p>
             <p className="dateline formal-date"><span>Tuesday</span><span aria-hidden="true">·</span><time dateTime="2027-01-26">26 January 2027</time><span aria-hidden="true">·</span><span>Avittathur, Thrissur</span></p>
