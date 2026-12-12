@@ -44,7 +44,7 @@ function Sprig({ className = "sprig" }: { className?: string }) {
 
 const schedule = [
   { time: "2027-01-26T11:30+05:30", label: "11:30 AM", event: "Wedding Ceremony", place: "Holy Family Church, Avittathur", Icon: RingsIcon },
-  { time: "2027-01-26T12:00+05:30", label: "12:00 PM", event: "Lunch", place: "", Icon: LeafMealIcon },
+  { time: "2027-01-26T13:30+05:30", label: "1:30 PM", event: "Lunch", place: "", Icon: LeafMealIcon },
 ];
 
 const GOOGLE_CALENDAR_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Prince+%26+Janat%E2%80%99s+Wedding&dates=20270126T060000Z/20270126T090000Z&location=Holy+Family+Church%2C+Avittathur%2C+Thrissur%2C+Kerala&details=Wedding+ceremony+at+11%3A30+AM+IST%2C+Holy+Family+Church%2C+Avittathur.";
