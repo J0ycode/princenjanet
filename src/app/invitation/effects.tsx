@@ -19,20 +19,22 @@ function Jasmine() {
 const kinds = ["jasmine", "petal", "petal petal-gold"];
 const burstKinds = ["glitter", "jasmine", "glitter", "petal", "glitter", "petal petal-gold"];
 
-/** Opening screen only: drifting petals, a butterfly, and the one-time burst when the card rises. */
+/** Opening screen only: drifting petals, two butterflies, and the one-time burst when the card rises. */
 export function HeroEffects() {
   return (
     <div className="hero-effects" aria-hidden="true">
-      <svg className="butterfly" viewBox="0 0 120 100" focusable="false">
-        {["wing wing-left", "wing wing-right"].map((side) => (
-          <g className={side} key={side}>
-            <path d="M60 48 C50 18 24 2 8 8 C2 28 22 52 60 54z" />
-            <path d="M60 54 C36 54 20 68 26 88 C42 94 56 78 60 58z" />
-            <path className="wing-veins" d="M58 50 C44 36 28 20 14 14 M58 51 C42 44 24 34 12 24 M58 56 C46 62 36 72 31 84" />
-          </g>
-        ))}
-        <path className="butterfly-body" d="M60 42 V70 M60 42 C58 34 54 30 50 28 M60 42 C62 34 66 30 70 28" />
-      </svg>
+      {["left", "right"].map((side) => (
+        <svg className={`butterfly butterfly-${side}`} key={side} viewBox="0 0 120 100" focusable="false">
+          {["wing wing-left", "wing wing-right"].map((wing) => (
+            <g className={wing} key={wing}>
+              <path d="M60 48 C50 18 24 2 8 8 C2 28 22 52 60 54z" />
+              <path d="M60 54 C36 54 20 68 26 88 C42 94 56 78 60 58z" />
+              <path className="wing-veins" d="M58 50 C44 36 28 20 14 14 M58 51 C42 44 24 34 12 24 M58 56 C46 62 36 72 31 84" />
+            </g>
+          ))}
+          <path className="butterfly-body" d="M60 42 V70 M60 42 C58 34 54 30 50 28 M60 42 C62 34 66 30 70 28" />
+        </svg>
+      ))}
       {Array.from({ length: 14 }, (_, i) => {
         const kind = kinds[i % kinds.length];
         return (

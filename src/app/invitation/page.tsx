@@ -68,8 +68,10 @@ export default function Invitation() {
         <div className="hero-intro">
           <p className="hero-line">Two hearts, one beautiful journey. Join us as we begin our forever.</p>
         </div>
+        <span className="garden" aria-hidden="true" />
         <HeroEffects />
         <Envelope />
+        <span className="front-flowers" aria-hidden="true"><i /><i /><i /><i /></span>
         <p className="lake-message">We can’t wait to celebrate with you!<br />We hope to see you there.</p>
       </section>
       </div>
@@ -78,7 +80,7 @@ export default function Invitation() {
           <PhotoWheel />
           <div className="formal-copy">
             <p className="eyebrow formal-eyebrow">The wedding of</p>
-            <h2 className="names foil" id="formal-title">Prince &amp; Janat</h2>
+            <h2 className="names foil" id="formal-title">Prince <span className="amp">&amp;</span> Janat</h2>
             <span className="formal-rule" aria-hidden="true"></span>
             <p className="address-note">We are overjoyed to invite you and your family to the most beautiful occasion of our lives.</p>
             <p className="dateline formal-date"><span>Tuesday</span><span aria-hidden="true">·</span><time dateTime="2027-01-26">26 January 2027</time><span aria-hidden="true">·</span><span>Avittathur, Thrissur</span></p>
@@ -123,30 +125,17 @@ export default function Invitation() {
         </div>
         <div className="venue">
         <h3 className="venue-title">Our wedding venue</h3>
-        <a className="day-map" href="https://www.google.com/maps/search/?api=1&query=Holy+Family+Church%2C+Avittathur%2C+Thrissur%2C+Kerala" target="_blank" rel="noopener noreferrer" aria-label="Open Holy Family Church, Avittathur in Google Maps">
-          <svg viewBox="0 0 400 300" role="img" aria-hidden="true" focusable="false">
-            <rect x="6" y="6" width="388" height="288" fill="none" stroke="var(--gold)" strokeWidth="1.5" strokeDasharray="6 4" />
-            <g fill="var(--gold)" fillOpacity=".18" stroke="var(--gold)" strokeOpacity=".6">
-              <path d="M20 30 h110 v70 h-110z M140 30 h90 v70 h-90z M240 200 h140 v80 h-140z" />
-            </g>
-            <g stroke="var(--gold)" strokeOpacity=".5" strokeWidth="1">
-              <path d="M30 45 h90 M30 60 h90 M30 75 h90 M30 90 h90 M150 45 h70 M150 60 h70 M150 75 h70 M150 90 h70 M250 215 h120 M250 230 h120 M250 245 h120 M250 260 h120" />
-            </g>
-            <path d="M260 0 C240 60 300 110 270 160 S300 230 380 210" fill="none" stroke="var(--gold)" strokeOpacity=".45" strokeWidth="10" strokeLinecap="round" />
-            <path d="M10 250 C80 230 100 170 150 160 S230 120 260 60 S330 30 392 40" fill="none" stroke="var(--wine)" strokeOpacity=".6" strokeWidth="3" strokeDasharray="10 6" strokeLinecap="round" />
-            <g fill="none" stroke="var(--wine)" strokeOpacity=".7" strokeWidth="1.5" strokeLinecap="round">
-              <path d="M330 120 v40 M330 120 c-10 -8 -20 -4 -24 4 M330 120 c10 -8 20 -4 24 4 M330 120 c-4 -12 -14 -16 -20 -12 M330 120 c4 -12 14 -16 20 -12" />
-              <path d="M60 150 v40 M60 150 c-10 -8 -20 -4 -24 4 M60 150 c10 -8 20 -4 24 4 M60 150 c-4 -12 -14 -16 -20 -12 M60 150 c4 -12 14 -16 20 -12" />
-              <path d="M110 220 v34 M110 220 c-9 -7 -18 -3 -21 3 M110 220 c9 -7 18 -3 21 3" />
-            </g>
-            <text x="300" y="185" fill="var(--gold-dark)" fontSize="16" fontStyle="italic" fontFamily="var(--font-display)">stream</text>
-            <text x="40" y="122" fill="var(--gold-dark)" fontSize="16" fontStyle="italic" fontFamily="var(--font-display)">paddy fields</text>
-            <path d="M190 135 c0 -18 -26 -18 -26 0 c0 12 13 26 13 26 s13 -14 13 -26z" fill="var(--gold)" stroke="var(--wine)" strokeWidth="1.5" />
-            <circle cx="177" cy="133" r="4" fill="var(--ivory)" />
-            <text x="177" y="185" textAnchor="middle" stroke="var(--card-bg)" strokeWidth="6" paintOrder="stroke" fill="var(--wine)" fontSize="13.5" fontWeight="600" letterSpacing=".4" fontFamily="var(--font-display)">HOLY FAMILY CHURCH</text>
-          </svg>
+        <a className="day-map" href="https://www.google.com/maps/search/?api=1&query=10.329921925210506%2C76.23976679932932" target="_blank" rel="noopener noreferrer" aria-label="Open Holy Family Church, Avittathur in Google Maps">
+          <span className="venue-model">
+            <Image src="/wedding/venue-map.webp" alt="Cartoon 3D map: Holy Family Church stands beside the Parish Hall and the LP School, just off the Oorakam road." width={1400} height={1060} unoptimized />
+            <svg className="venue-pin" viewBox="0 0 40 52" aria-hidden="true" focusable="false">
+              <path className="venue-pin-body" d="M20 51 C14 39 2 32 2 19 A18 18 0 0 1 38 19 C38 32 26 39 20 51z" />
+              <path className="venue-pin-heart" d="M20 29 C10 22 9 17 11 14 C14 10 19 12 20 16 C21 12 26 10 29 14 C31 17 30 22 20 29z" />
+            </svg>
+          </span>
           <span className="day-map-caption">Open in Google Maps</span>
         </a>
+        <p className="map-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</p>
         </div>
       </section>
       <Kasavu />
@@ -184,13 +173,19 @@ export default function Invitation() {
         </div>
       </section>
       <Kasavu />
-      <footer className="farewell">
+      <footer>
+      <div className="farewell">
         <Sprig />
         <Image className="monogram" loading="lazy" src="/wedding/pj-monogram.webp" width={104} height={111} alt="" unoptimized />
         <p className="farewell-message">We can’t wait to celebrate with you!</p>
         <p className="signoff">With love,</p>
-        <p className="signature foil">Prince &amp; Janat</p>
+        <p className="signature foil">Prince <span className="amp">&amp;</span> Janat</p>
         <a className="return-link" href="#invitation"><span aria-hidden="true">‹</span> Back to invitation</a>
+      </div>
+      <p className="maker">
+        <span>Designed by</span>
+        <Image src="/wedding/n8labs-logo.webp" alt="N8labs" width={308} height={182} loading="lazy" unoptimized />
+      </p>
       </footer>
       <Music />
     </main>

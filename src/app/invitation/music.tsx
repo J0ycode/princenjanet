@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const VIDEO_ID = "pu_72pd20v8";
 // Looped section of the song, in seconds (1:07 to 1:31).
 const START = 67;
 const END = 91;
-const STORAGE_KEY = "invitation-music-muted";
 
 interface YTPlayer {
   playVideo(): void;
@@ -61,18 +60,13 @@ function loadApi(): Promise<YTNamespace> {
   });
 }
 
-const noopSubscribe = () => () => {};
-const readStoredMuted = () => localStorage.getItem(STORAGE_KEY) === "1";
-
 export default function Music() {
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayer | null>(null);
   const readyRef = useRef(false);
-  const wantPlayRef = useRef(false);
-  const mutedRef = useRef<boolean | null>(null);
-  const storedMuted = useSyncExternalStore(noopSubscribe, readStoredMuted, () => false);
-  const [mutedChoice, setMuted] = useState<boolean | null>(null);
-  const muted = mutedChoice ?? storedMuted;
+  const mutedRef = useRef(false);
+  // Every visit starts with the music on; mute lasts only until the page is closed.
+  const [muted, setMuted] = useState(false);
   const [playing, setPlaying] = useState(false);
   // True while the browser is holding sound back until the first tap or key press.
   const [blocked, setBlocked] = useState(false);
@@ -81,15 +75,18 @@ export default function Music() {
     let cancelled = false;
     let checkTimer: number | undefined;
     let failed = false;
+    // The song running without sound while it waits for the first tap, so the tap is heard at once.
+    let silent = false;
     const loopTimer = window.setInterval(() => {
       const p = playerRef.current;
       if (p && readyRef.current && p.getCurrentTime() >= END) p.seekTo(START, true);
     }, 200);
     const play = () => {
-      wantPlayRef.current = true;
       const p = playerRef.current;
       if (p && readyRef.current) {
-        if (mutedRef.current ?? readStoredMuted()) p.mute(); else p.unMute();
+        if (silent) p.seekTo(START, true);
+        silent = false;
+        if (mutedRef.current) p.mute(); else p.unMute();
         p.playVideo();
       }
     };
@@ -97,13 +94,18 @@ export default function Music() {
       window.clearTimeout(checkTimer);
       checkTimer = window.setTimeout(() => {
         const p = playerRef.current;
-        if (!p || !readyRef.current || failed) return;
+        if (!p || !readyRef.current || failed || silent) return;
         const state = p.getPlayerState();
         if (state === window.YT?.PlayerState.PLAYING) {
           setBlocked(false);
           removeGestureListeners();
         } else if (state === window.YT?.PlayerState.BUFFERING) check();
-        else setBlocked(true);
+        else {
+          setBlocked(true);
+          silent = true;
+          p.mute();
+          p.playVideo();
+        }
       }, 1000);
     };
     // Phones only allow sound from pointerup or touchend, so keep listening until it really plays.
@@ -127,7 +129,7 @@ export default function Music() {
         events: {
           onReady: () => {
             readyRef.current = true;
-            if (wantPlayRef.current || !readStoredMuted()) play();
+            play();
             check();
           },
           // YouTube refused the song, so stop promising music.
@@ -140,8 +142,9 @@ export default function Music() {
               playerRef.current?.seekTo(START, true);
               playerRef.current?.playVideo();
             }
-            setPlaying(e.data === YT.PlayerState.PLAYING);
-            if (e.data === YT.PlayerState.PLAYING) setBlocked(false);
+            const audible = e.data === YT.PlayerState.PLAYING && !silent;
+            setPlaying(audible);
+            if (audible) setBlocked(false);
           },
         },
       });
@@ -162,13 +165,14 @@ export default function Music() {
     const next = blocked ? false : !muted;
     mutedRef.current = next;
     setMuted(next);
-    localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
     const p = playerRef.current;
-    if (!p || !readyRef.current) {
-      wantPlayRef.current = true;
-      return;
-    }
+    if (!p || !readyRef.current) return;
     if (next) p.mute(); else p.unMute();
+    if (!next && blocked) {
+      p.seekTo(START, true);
+      setBlocked(false);
+      setPlaying(true);
+    }
     if (!playing) p.playVideo();
   };
 
