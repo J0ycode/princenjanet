@@ -25,12 +25,6 @@
   --petal-art: #fbdcc6;
   --live-red: #a3241a;
   --white: #fff;
-  --confetti-red: #e5263f;
-  --confetti-yellow: #ffcf24;
-  --confetti-pink: #ff5fa2;
-  --confetti-blue: #2f9bff;
-  --confetti-orange: #ff8426;
-  --confetti-violet: #9a4dff;
   --black: #000;
   --shade-950: #6a4420;
   --shade-990: #5a3816;
@@ -488,7 +482,11 @@
 .hero-effects .jasmine circle { fill: var(--gold-300); }
 .petal { border-radius: 90% 10% 90% 25%; background: linear-gradient(135deg, var(--paper-50), var(--blush-200)); box-shadow: 0 2px 4px color-mix(in srgb, var(--umber-700) 22%, transparent); }
 .petal-gold { background: linear-gradient(135deg, var(--gold-200), var(--gold-300)); }
+.glitter { background: linear-gradient(135deg, var(--white), var(--gold-300) 45%, var(--gold-500)); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.hero-effects .burst svg { filter: none; }
+.burst { box-shadow: none; will-change: transform, opacity; }
 .falling { top: -30px; left: var(--left); }
+.burst { top: 48%; left: 50%; opacity: 0; z-index: 2; }
 .butterfly { position: absolute; top: 20%; left: 12%; width: clamp(76px, 10cqw, 150px); rotate: 18deg; overflow: visible; filter: drop-shadow(-12px 16px 5px color-mix(in srgb, var(--umber-700) 32%, transparent)); }
 .wing { transform-origin: 60px 54px; fill: color-mix(in srgb, var(--paper-50) 88%, transparent); stroke: var(--gold-400); stroke-width: 1; }
 .wing-right { transform: scaleX(-1); }
@@ -511,16 +509,21 @@
 @media (prefers-reduced-motion: no-preference) {
   .formal .foil, .farewell > .foil { animation: foil-sweep 6s ease-in-out infinite; }
   .falling { animation: petal-fall var(--time) linear var(--wait) infinite; }
-  .lake-pin[data-burst] .confetti { animation: confetti-fly var(--time) linear var(--delay) both; }
-  .lake-pin[data-burst] .popper { animation: popper-kick 2s ease-out both; }
+  .lake-pin[data-burst] .burst { animation: burst-out var(--time) cubic-bezier(.12, .7, .3, 1) both; }
   .butterfly { animation: butterfly-float 9s ease-in-out infinite; }
   .wing-left { animation: wing-left .9s ease-in-out infinite alternate; }
   .wing-right { animation: wing-right .9s ease-in-out infinite alternate; }
   .bulb { animation: bulb-twinkle 2.6s ease-in-out var(--wait) infinite; }
 }
-@media (prefers-reduced-motion: reduce) { .falling, .confetti, .popper { display: none; } }
+@media (prefers-reduced-motion: reduce) { .falling, .burst { display: none; } }
 @keyframes foil-sweep { 0%, 25% { background-position: 100% 0; } 75%, 100% { background-position: 0 0; } }
 @keyframes petal-fall { to { transform: translate(var(--drift), calc(100cqh + 60px)) rotate(540deg); } }
+@keyframes burst-out {
+  0% { opacity: 0; transform: scale(.2); }
+  8% { opacity: 1; }
+  45% { opacity: 1; transform: translate(calc(var(--x) * min(46cqw, 560px)), calc(var(--y) * 46cqh)) rotate(var(--spin)); }
+  100% { opacity: 0; transform: translate(calc(var(--x) * min(50cqw, 620px)), calc(var(--y) * 46cqh + 42cqh)) rotate(calc(var(--spin) * 2)); }
+}
 @keyframes butterfly-float { 50% { translate: 22px -16px; rotate: 8deg; } }
 @keyframes wing-left { to { transform: scaleX(.45); } }
 @keyframes wing-right { to { transform: scaleX(-.45); } }
@@ -938,49 +941,17 @@
 @media (max-width: 899px) and (max-height: 760px) { .lake-pin .stationery { top: 49%; width: min(80vw, 46cqh); } .lake-pin .lake-message { bottom: 72px; } }
 @media (max-width: 899px) and (max-height: 760px) { .lake-pin .hero-intro { margin-top: -32px; } }
 
-/* Party poppers: they slide in from the lower corners when the seal breaks, then fire as the card rises */
-.popper { position: absolute; z-index: 4; bottom: 13%; width: clamp(104px, 12cqw, 190px); overflow: visible; opacity: 0; transition: translate .5s cubic-bezier(.2, 1.3, .4, 1), opacity .3s; filter: drop-shadow(0 8px 8px color-mix(in srgb, var(--umber-700) 45%, transparent)); }
-.popper-left { left: 2%; translate: -110% 60%; }
-.popper-right { right: 2%; scale: -1 1; translate: 110% 60%; }
-.lake-pin[data-seal="broken"] .popper { translate: 0 0; opacity: 1; }
-.popper-cone { fill: var(--confetti-yellow); }
-.popper-stripe { fill: var(--confetti-red); }
-.popper-mouth { fill: var(--gold-700); stroke: var(--gold-200); stroke-width: 3; }
-.confetti { bottom: calc(13% + clamp(40px, 5.5cqw, 85px)); z-index: 4; opacity: 0; will-change: transform, opacity; }
-.confetti-left { left: calc(2% + clamp(40px, 5.5cqw, 85px)); }
-.confetti-right { right: calc(2% + clamp(40px, 5.5cqw, 85px)); }
-.hero-effects .strip { height: calc(var(--size) * .5); background: var(--color); border-radius: 1px; }
-.hero-effects .dot { width: calc(var(--size) * .7); height: calc(var(--size) * .7); background: var(--color); border-radius: 50%; }
-.star { background: var(--color); clip-path: polygon(50% 0, 62% 35%, 98% 35%, 69% 57%, 80% 92%, 50% 71%, 20% 92%, 31% 57%, 2% 35%, 38% 35%); }
-.hero-effects .streamer { height: calc(var(--size) * 4); }
-.streamer svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--color); stroke-width: 3; stroke-linecap: round; }
-@keyframes confetti-fly {
-  0% { opacity: 0; transform: scale(.2); animation-timing-function: cubic-bezier(.1, .8, .3, 1); }
-  4% { opacity: 1; }
-  34% { opacity: 1; transform: translate(calc(var(--x) * 95cqw), calc(var(--y) * 82cqh)) rotate(var(--spin)) rotateX(var(--spin)); animation-timing-function: ease-in; }
-  80% { opacity: 1; }
-  100% { opacity: 0; transform: translate(calc(var(--x) * 104cqw), calc(var(--y) * 82cqh + 60cqh)) rotate(calc(var(--spin) * 2)) rotateX(calc(var(--spin) * 3)); }
-}
-@keyframes popper-kick { 0%, 25%, 70% { transform: none; opacity: 1; } 7% { transform: translate(-8%, 8%) scale(1.12, .9); } 100% { opacity: 0; } }
-@media (max-width: 560px) { .confetti:nth-of-type(4n) { display: none; } }
+@media (max-width: 560px) { .hero-effects .burst:nth-of-type(4n), .hero-effects .burst:nth-of-type(4n + 1) { display: none; } }
 
-/* The family names sit in bold under each first name */
-.formal .names { display: flex; align-items: flex-start; column-gap: .16em; width: fit-content; }
-.person { display: grid; justify-items: center; }
-.house {
-  width: min-content; margin-top: -.15rem; white-space: normal; font-family: var(--font-body); font-weight: 700; font-size: clamp(.82rem, 1.2vw, 1.4rem); line-height: 1.25; letter-spacing: .1em; text-align: center; color: var(--oxblood-800);
-}
-.formal .names .amp { margin-top: .1em; }
-.formal .names { margin-bottom: 0; }
+/* Phones: the names sit below the collage */
 @media (max-width: 899px) {
-  .formal-grid { --rest: 540px; --stage: clamp(230px, 100svh - var(--rest), var(--w) * 2.5); }
+  .formal-grid { --rest: 500px; --stage: clamp(230px, 100svh - var(--rest), var(--w) * 2.5); }
   .formal-eyebrow { font-size: .75rem; }
-  .formal .names { margin: .1rem auto 0; padding-bottom: 0; font-size: clamp(2.8rem, 13vw, 5.5rem); }
-  .house { margin-top: .1rem; font-size: clamp(.78rem, 3.3vw, 1.1rem); }
+  .formal .names { width: fit-content; margin: .1rem auto 0; padding-bottom: 0; font-size: clamp(2.8rem, 13vw, 5.5rem); }
   .formal .address-note { margin-top: .9rem; }
 }
 @media (max-width: 899px) and (max-height: 760px) {
-  .formal-grid { --rest: 420px; }
+  .formal-grid { --rest: 380px; }
   .wheel-caption { display: none; }
   .formal-copy { margin-top: calc(var(--stage) * -.08); }
   .formal .address-note { margin-top: .5rem; font-size: 1.2rem; }

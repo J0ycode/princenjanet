@@ -14,8 +14,8 @@ import "./invitation.css";
 // Link previews need a full address; Vercel provides the production one at build time.
 const SITE_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "princenjanet-draft.vercel.app"}`;
 const TITLE = "Prince & Janat · Wedding Invitation";
-const DESCRIPTION = "You and your family are invited. 26 January 2027, 11:30 AM, Holy Family Church, Avittathur, Thrissur.";
-const PREVIEW = { url: "/wedding/link-preview.jpg", width: 1200, height: 630, alt: "Prince & Janat, 26 January 2027" };
+const DESCRIPTION = "Two hearts, one beautiful journey. Join us as we begin our forever. 26 January 2027, 11:30 AM, Holy Family Church, Avittathur, Thrissur.";
+const PREVIEW = { url: "/wedding/link-preview-couple.jpg", width: 1200, height: 630, alt: "Cartoon of Prince and Janat hand in hand, with the words: Two hearts, one beautiful journey. Join us as we begin our forever." };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -80,11 +80,7 @@ export default function Invitation() {
           <PhotoWheel />
           <div className="formal-copy">
             <p className="eyebrow formal-eyebrow">The wedding of</p>
-            <h2 className="names foil" id="formal-title">
-              <span className="person">Prince <span className="house">CHITTILAPPILY THOMMANA</span></span>{" "}
-              <span className="amp">&amp;</span>{" "}
-              <span className="person">Janat <span className="house">VALLANATTU</span></span>
-            </h2>
+            <h2 className="names foil" id="formal-title">Prince <span className="amp">&amp;</span> Janat</h2>
             <span className="formal-rule" aria-hidden="true"></span>
             <p className="address-note">We are overjoyed to invite you and your family to the most beautiful occasion of our lives.</p>
             <p className="dateline formal-date"><span>Tuesday</span><span aria-hidden="true">·</span><time dateTime="2027-01-26">26 January 2027</time><span aria-hidden="true">·</span><span>Avittathur, Thrissur</span></p>

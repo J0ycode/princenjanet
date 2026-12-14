@@ -17,10 +17,9 @@ function Jasmine() {
 }
 
 const kinds = ["jasmine", "petal", "petal petal-gold"];
-const confettiShapes = ["strip", "dot", "strip", "streamer", "strip", "star"];
-const confettiColors = ["confetti-red", "confetti-yellow", "confetti-pink", "confetti-blue", "confetti-orange", "confetti-violet", "confetti-red"];
+const burstKinds = ["glitter", "jasmine", "glitter", "petal", "glitter", "petal petal-gold"];
 
-/** Opening screen only: drifting petals, two butterflies, and two party poppers that fire when the card rises. */
+/** Opening screen only: drifting petals, two butterflies, and the one-time burst when the card rises. */
 export function HeroEffects() {
   return (
     <div className="hero-effects" aria-hidden="true">
@@ -48,29 +47,18 @@ export function HeroEffects() {
           })}>{kind === "jasmine" && <Jasmine />}</span>
         );
       })}
-      {["left", "right"].map((side) => (
-        <svg className={`popper popper-${side}`} key={side} viewBox="0 0 100 100" focusable="false">
-          <path className="popper-cone" d="M6 96 L34 34 Q56 44 68 68z" />
-          <path className="popper-stripe" d="M14 78 L21 63 Q33 69 40 81 L24 88 Q20 82 14 78z M28 47 L34 34 Q56 44 68 68 L55 74 Q46 55 28 47z" />
-          <ellipse className="popper-mouth" cx="51" cy="51" rx="24" ry="8" transform="rotate(45 51 51)" />
-        </svg>
-      ))}
-      {Array.from({ length: 100 }, (_, i) => {
-        const shape = confettiShapes[i % confettiShapes.length];
-        const fromLeft = i % 2 === 0;
-        // Each popper sprays a cone, up and towards the middle of the screen.
-        const angle = Math.PI * (0.2 + scatter(i, 6) * 0.28);
-        const reach = 0.4 + scatter(i, 7) * 0.6;
+      {Array.from({ length: 54 }, (_, i) => {
+        const kind = burstKinds[i % burstKinds.length];
+        const angle = Math.PI * (1.08 + scatter(i, 6) * 0.84);
+        const reach = 0.45 + scatter(i, 7) * 0.55;
         return (
-          <span key={i} className={`confetti confetti-${fromLeft ? "left" : "right"} ${shape}`} style={vars({
-            "--x": (Math.cos(angle) * reach * (fromLeft ? 1 : -1)).toFixed(3),
-            "--y": (-Math.sin(angle) * reach).toFixed(3),
-            "--size": `${(15 + scatter(i, 8) * 11).toFixed(1)}px`,
-            "--spin": `${(scatter(i, 9) * 1080 - 540).toFixed(0)}deg`,
-            "--time": `${(2.6 + scatter(i, 10) * 1.6).toFixed(2)}s`,
-            "--delay": `${(scatter(i, 12) * 0.18).toFixed(2)}s`,
-            "--color": `var(--${confettiColors[i % confettiColors.length]})`,
-          })}>{shape === "streamer" && <svg viewBox="0 0 12 48" focusable="false"><path d="M6 2 Q14 8 6 14 T6 26 T6 38 T6 47" /></svg>}</span>
+          <span key={i} className={`burst ${kind}`} style={vars({
+            "--x": (Math.cos(angle) * reach).toFixed(3),
+            "--y": (Math.sin(angle) * reach).toFixed(3),
+            "--size": `${(kind === "glitter" ? 10 + scatter(i, 8) * 14 : 12 + scatter(i, 8) * 10).toFixed(1)}px`,
+            "--spin": `${(scatter(i, 9) * 720 - 360).toFixed(0)}deg`,
+            "--time": `${(2.2 + scatter(i, 10) * 1.4).toFixed(2)}s`,
+          })}>{kind === "jasmine" && <Jasmine />}</span>
         );
       })}
     </div>
