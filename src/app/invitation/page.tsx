@@ -85,7 +85,7 @@ export default function Invitation() {
             <p className="address-note">We are overjoyed to invite you and your family to the most beautiful occasion of our lives.</p>
             <p className="dateline formal-date"><span>Tuesday</span><span aria-hidden="true">·</span><time dateTime="2027-01-26">26 January 2027</time><span aria-hidden="true">·</span><span>Avittathur, Thrissur</span></p>
             <div className="formal-actions">
-              <a className="btn" href="/wedding/Prince-and-Janat-Invitation.png" download="Prince-and-Janat-Invitation.png">Get the invite</a>
+              <a className="btn" href="/wedding/Prince-and-Janat-Wedding-Card.jpg" download="Prince-and-Janat-Wedding-Card.jpg">Get the invite</a>
               <a className="btn btn-solid" href={GOOGLE_CALENDAR_URL} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
             </div>
           </div>
