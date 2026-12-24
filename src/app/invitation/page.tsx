@@ -155,8 +155,8 @@ export default function Invitation() {
           ) : (
             <div className="live-soon">
               <picture>
-                <source type="image/avif" srcSet="/wedding/wheel/hug-wide-800.avif 800w, /wedding/wheel/hug-wide-1600.avif 1600w" sizes="(max-width: 899px) 92vw, 50vw" />
-                <img className="live-photo" src="/wedding/wheel/hug-wide-1600.webp" srcSet="/wedding/wheel/hug-wide-800.webp 800w, /wedding/wheel/hug-wide-1600.webp 1600w" sizes="(max-width: 899px) 92vw, 50vw" width={1600} height={900}
+                <source type="image/avif" srcSet="/wedding/wheel/hug-center-800.avif 800w, /wedding/wheel/hug-center-1600.avif 1600w" sizes="(max-width: 899px) 92vw, 50vw" />
+                <img className="live-photo" src="/wedding/wheel/hug-center-1600.webp" srcSet="/wedding/wheel/hug-center-800.webp 800w, /wedding/wheel/hug-center-1600.webp 1600w" sizes="(max-width: 899px) 92vw, 50vw" width={1600} height={900}
                   alt="Illustration of Prince hugging Janat from behind, beside hanging green vines." loading="lazy" decoding="async" />
               </picture>
               <p className="soon-badge">Coming soon</p>
