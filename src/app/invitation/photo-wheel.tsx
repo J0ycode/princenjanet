@@ -35,7 +35,7 @@ export default function PhotoWheel() {
 
   useEffect(() => {
     if (!visible || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setTimeout(() => setActive((active + 1) % photos.length), 3500);
+    const timer = window.setTimeout(() => setActive((active + 1) % photos.length), 1500);
     return () => window.clearTimeout(timer);
   }, [active, visible]);
 
