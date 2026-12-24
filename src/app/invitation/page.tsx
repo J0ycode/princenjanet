@@ -135,7 +135,6 @@ export default function Invitation() {
           </span>
           <span className="day-map-caption">Open in Google Maps</span>
         </a>
-        <p className="map-credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</p>
         </div>
       </section>
       <Kasavu />

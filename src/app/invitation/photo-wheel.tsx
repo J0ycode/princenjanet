@@ -4,12 +4,13 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 const photos = [
-  { src: "hands", title: "Hand in hand", alt: "Cartoon of the bride and groom side by side, hand in hand, with hearts above them." },
-  { src: "bouquet", title: "In full bloom", alt: "Cartoon of a laughing bride behind a huge bouquet of peach and ivory roses." },
-  { src: "promise", title: "One promise", alt: "Cartoon of the groom on one knee, offering a ring to the delighted bride." },
-  { src: "candles", title: "A golden glow", alt: "Cartoon of the couple dancing close together by candlelight." },
-  { src: "rings", title: "Two rings", alt: "Cartoon of the couple exchanging rings under a rose arch." },
-  { src: "sunset", title: "One journey", alt: "Cartoon of the couple among coconut palms and paddy fields at sunset." },
+  { src: "heart", height: 1622, focus: "45% 50%", title: "Two hearts", alt: "Cartoon of the couple making a heart with their hands under a canopy of flowers." },
+  { src: "carried", height: 1622, focus: "70% 50%", title: "Swept away", alt: "Cartoon of the groom carrying the laughing bride on a terrace above the sea." },
+  { src: "sparklers", height: 1622, focus: "42% 50%", title: "Hand in hand", alt: "Cartoon of the couple walking hand in hand between guests holding sparklers." },
+  { src: "nose", height: 1827, focus: "50% 50%", title: "Close to you", alt: "Cartoon of the couple smiling nose to nose in church." },
+  { src: "piggyback", height: 1824, focus: "45% 20%", title: "One journey", alt: "Cartoon of the groom running with the bride on his back as she waves her bouquet." },
+  { src: "ballroom", height: 1824, focus: "40% 20%", title: "A golden glow", alt: "Cartoon of the couple in wedding dress and suit beneath chandeliers." },
+  { src: "cake", height: 1622, focus: "50% 50%", title: "Sweet beginnings", alt: "Cartoon of the couple laughing as the groom feeds the bride wedding cake." },
 ];
 
 export default function PhotoWheel() {
@@ -43,12 +44,12 @@ export default function PhotoWheel() {
       <div className="wheel-stage" onPointerDown={(e) => { if (e.pointerType !== "mouse") swipeStart.current = e.clientX; }}
         onPointerUp={endSwipe} onPointerCancel={() => { swipeStart.current = null; }}>
         {photos.map((photo, i) => {
-          // Distance from the front photo, from -2 to 3; 3 is hidden at the back.
-          const offset = ((i - active + 2 + photos.length) % photos.length) - 2;
+          // Distance from the front photo, from -2 to 3; 3 and beyond are hidden at the back.
+          const offset = Math.min(((i - active + 2 + photos.length) % photos.length) - 2, 3);
           return (
             <button type="button" className="wheel-photo" key={photo.src} data-offset={offset} tabIndex={Math.abs(offset) === 1 ? 0 : -1}
               aria-hidden={Math.abs(offset) > 1} aria-label={offset === 0 ? photo.alt : `Show photo: ${photo.title}`} onClick={() => setActive(i)}>
-              <Image src={`/wedding/toon-${photo.src}.webp`} alt="" width={930} height={1500} loading="lazy" sizes="(max-width: 899px) 48vw, 18vw" draggable={false} />
+              <Image src={`/wedding/couple-${photo.src}.webp`} alt="" width={900} height={photo.height} style={{ objectPosition: photo.focus }} loading="lazy" sizes="(max-width: 899px) 70vw, 24vw" draggable={false} />
             </button>
           );
         })}
