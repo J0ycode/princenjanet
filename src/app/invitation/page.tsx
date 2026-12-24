@@ -15,7 +15,7 @@ import "./invitation.css";
 const SITE_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "princenjanet-draft.vercel.app"}`;
 const TITLE = "Prince & Janat · Wedding Invitation";
 const DESCRIPTION = "Two hearts, one beautiful journey. Join us as we begin our forever. 26 January 2027, 11:30 AM, Holy Family Church, Avittathur, Thrissur.";
-const PREVIEW = { url: "/wedding/link-preview-ballroom.jpg", width: 1200, height: 630, alt: "Cartoon of Prince and Janat smiling in wedding dress and suit beneath chandeliers." };
+const PREVIEW = { url: "/wedding/link-preview-hug.jpg", width: 1200, height: 630, alt: "Illustration of Prince hugging Janat from behind, beside hanging green vines." };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

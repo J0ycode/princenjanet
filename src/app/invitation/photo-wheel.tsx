@@ -7,7 +7,7 @@ const photos = [
   { src: "carried", height: 1622, focus: "70% 50%", title: "Swept away", alt: "Cartoon of the groom carrying the laughing bride on a terrace above the sea." },
   { src: "sparklers", height: 1622, focus: "42% 50%", title: "Hand in hand", alt: "Cartoon of the couple walking hand in hand between guests holding sparklers." },
   { src: "nose", height: 1827, focus: "50% 50%", title: "Close to you", alt: "Cartoon of the couple smiling nose to nose in church." },
-  { src: "piggyback", height: 1824, focus: "45% 20%", title: "One journey", alt: "Cartoon of the groom running with the bride on his back as she waves her bouquet." },
+  { src: "hug", height: 1824, focus: "60% 50%", title: "One journey", alt: "Illustration of the groom hugging the bride from behind, beside hanging green vines." },
   { src: "ballroom", height: 1824, focus: "40% 20%", title: "A golden glow", alt: "Cartoon of the couple in wedding dress and suit beneath chandeliers." },
   { src: "cake", height: 1622, focus: "50% 50%", title: "Sweet beginnings", alt: "Cartoon of the couple laughing as the groom feeds the bride wedding cake." },
 ];
