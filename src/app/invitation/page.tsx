@@ -155,6 +155,7 @@ export default function Invitation() {
           ) : (
             <div className="live-soon">
               <picture>
+                <source media="(min-width: 900px)" type="image/avif" srcSet="/wedding/wheel/hug-640.avif 640w, /wedding/wheel/hug-1000.avif 1000w" sizes="60vh" />
                 <source type="image/avif" srcSet="/wedding/wheel/hug-640.avif" />
                 <img className="live-photo" src="/wedding/wheel/hug-640.webp" width={900} height={1824} alt="Illustration of Prince hugging Janat from behind, beside hanging green vines." loading="lazy" decoding="async" />
               </picture>

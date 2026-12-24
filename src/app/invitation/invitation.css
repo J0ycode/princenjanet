@@ -954,19 +954,20 @@
 }
 
 /* Live stream preview: the portrait fills the panel, with the countdown over its lower edge */
-.live-soon { position: relative; isolation: isolate; overflow: hidden; }
+.live-soon { position: relative; isolation: isolate; overflow: hidden; align-content: end; }
 .invitation .live-photo { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-@media (max-width: 899px) {
-  .live-soon { align-content: end; }
-  .live-soon::before { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 110px; background: linear-gradient(transparent, rgb(30 14 4 / .78) 45%, rgb(30 14 4 / .92)); }
-  .live-soon .soon-badge { position: absolute; top: 10px; left: 10px; margin: 0; padding: 2px 12px; border-color: var(--gold-300); background: rgb(30 14 4 / .72); color: var(--cream-50); }
-  .live-soon .soon-label { grid-row: 3; }
-  .live-soon .live-countdown { grid-row: 4; }
-  .live-soon .soon-label, .live-soon .live-countdown span, .live-soon .live-countdown strong { color: var(--cream-50); }
-  .live-soon .live-countdown span + span { border-color: rgb(255 250 240 / .4); }
-}
-/* Desktop: the panel is too wide for a tall portrait, so it fills the left side and the countdown sits beside it */
+.live-soon::before { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 110px; background: linear-gradient(transparent, rgb(30 14 4 / .78) 45%, rgb(30 14 4 / .92)); }
+.live-soon .soon-badge { position: absolute; top: 10px; left: 10px; margin: 0; padding: 2px 12px; border-color: var(--gold-300); background: rgb(30 14 4 / .72); color: var(--cream-50); }
+.live-soon .soon-label { grid-row: 3; }
+.live-soon .live-countdown { grid-row: 4; }
+.live-soon .soon-label, .live-soon .live-countdown span, .live-soon .live-countdown strong { color: var(--cream-50); }
+.live-soon .live-countdown span + span { border-color: rgb(255 250 240 / .4); }
+/* Desktop: the same tall card, as large as the screen height allows; the video keeps its wide frame */
 @media (min-width: 900px) {
-  .live-soon { grid-template-rows: auto auto auto; padding-left: calc(45% + 12px); padding-right: 12px; row-gap: 10px; }
-  .invitation .live-photo { width: 45%; object-position: 50% 57%; }
+  .live-stage:has(.live-soon) { justify-self: center; width: min(100%, 60svh, 620px); aspect-ratio: 10 / 11; }
+  .live-soon { padding-bottom: 18px; }
+  .live-soon::before { height: 160px; }
+  .live-soon .soon-badge { top: 16px; left: 16px; padding: 4px 16px; }
+  .live-soon .soon-label { font-size: .9rem; }
+  .live-soon .live-countdown span { min-width: 72px; padding-inline: 10px; }
 }
