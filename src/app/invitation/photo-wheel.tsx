@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 const photos = [
@@ -13,9 +12,14 @@ const photos = [
   { src: "cake", height: 1622, focus: "50% 50%", title: "Sweet beginnings", alt: "Cartoon of the couple laughing as the groom feeds the bride wedding cake." },
 ];
 
+// Ready-made sizes in /public/wedding/wheel, so no photo waits for the image optimizer.
+const srcSet = (src: string, type: string) => [480, 640].map((w) => `/wedding/wheel/${src}-${w}.${type} ${w}w`).join(", ");
+const SIZES = "(max-width: 899px) 65vw, 22vw";
+
 export default function PhotoWheel() {
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
+  const [near, setNear] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const swipeStart = useRef<number | null>(null);
 
@@ -23,7 +27,10 @@ export default function PhotoWheel() {
     if (!rootRef.current) return;
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     observer.observe(rootRef.current);
-    return () => observer.disconnect();
+    // Fetch every photo before the wheel is reached; lazy loading alone leaves the hidden ones blank until they turn into view.
+    const preload = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setNear(true); preload.disconnect(); } }, { rootMargin: "1500px 0px" });
+    preload.observe(rootRef.current);
+    return () => { observer.disconnect(); preload.disconnect(); };
   }, []);
 
   useEffect(() => {
@@ -49,7 +56,11 @@ export default function PhotoWheel() {
           return (
             <button type="button" className="wheel-photo" key={photo.src} data-offset={offset} tabIndex={Math.abs(offset) === 1 ? 0 : -1}
               aria-hidden={Math.abs(offset) > 1} aria-label={offset === 0 ? photo.alt : `Show photo: ${photo.title}`} onClick={() => setActive(i)}>
-              <Image src={`/wedding/couple-${photo.src}.webp`} alt="" width={900} height={photo.height} style={{ objectPosition: photo.focus }} loading="lazy" sizes="(max-width: 899px) 70vw, 24vw" draggable={false} />
+              <picture>
+                <source type="image/avif" srcSet={srcSet(photo.src, "avif")} sizes={SIZES} />
+                <img loading={near ? "eager" : "lazy"} decoding="async" sizes={SIZES} srcSet={srcSet(photo.src, "webp")} src={`/wedding/wheel/${photo.src}-640.webp`}
+                  alt="" width={900} height={photo.height} style={{ objectPosition: photo.focus }} draggable={false} />
+              </picture>
             </button>
           );
         })}
