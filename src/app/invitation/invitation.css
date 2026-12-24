@@ -319,7 +319,6 @@
   padding: clamp(10px, 2.5vw, 28px); border-radius: 4px; color: var(--ink);
   background: var(--stage-soon-bg);
 }
-.live-art { width: auto; height: 100%; min-height: 0; max-width: 100%; }
 .soon-badge {
   margin: 6px 0 0; padding: 4px 16px; border: 1px solid var(--gold-deep); border-radius: 999px;
   font-family: var(--font-display); font-style: italic; font-size: clamp(.95rem, 1.6vw, 1.2rem); color: var(--gold-deep);
@@ -403,7 +402,6 @@
   .live-stage { aspect-ratio: auto; }
   .live-stage:has(iframe) { aspect-ratio: 16 / 9; }
   .live-soon { padding-block: 16px; }
-  .live-art { height: auto; width: 100%; }
   .btn { width: 100%; max-width: 320px; }
 }
 
@@ -543,7 +541,6 @@
   display: flex; align-items: center; justify-content: center; min-height: var(--size-tap); margin-top: 14px;
   border: 1px solid var(--btn-border); border-radius: var(--btn-radius); background: var(--btn-solid-bg); color: var(--btn-solid-fg);
 }
-.live-art { max-height: 300px; }
 
 /* Photo wheel: one photo in front, the others tilting away above and below */
 .wheel { --w: min(72vw, 360px); display: grid; justify-items: center; gap: 1rem; width: 100%; }
@@ -648,7 +645,6 @@
   .live-copy { grid-area: 1 / 1; align-self: end; }
   .live-foot { grid-area: 2 / 1; }
   .live-stage { grid-area: 1 / 2 / span 2; align-self: center; max-width: none; }
-  .live-art { max-height: none; }
 }
 @media (min-width: 1600px) {
   .invitation { --text-base: 1.3rem; }
@@ -762,7 +758,6 @@
   .live-stage { flex: 0 1 620px; min-height: 0; max-width: 560px; box-sizing: border-box; aspect-ratio: auto; }
   .live-stage:has(iframe) { flex: none; aspect-ratio: 16 / 9; }
   .live-soon { box-sizing: border-box; grid-template-rows: minmax(0, 1fr) auto auto auto; padding: 12px 8px; }
-  .live-art { width: 100%; height: 100%; max-height: none; }
   .live-foot { width: 100%; }
   .live-note { margin-top: 0; font-size: .95rem; line-height: 1.35; }
   .live-notify { margin-top: .6rem; padding-top: 0; border: 0; }
@@ -956,4 +951,22 @@
   .formal-copy { margin-top: calc(var(--stage) * -.08); }
   .formal .address-note { margin-top: .5rem; font-size: 1.2rem; }
   .formal-date { margin-top: .5rem; }
+}
+
+/* Live stream preview: the portrait fills the panel, with the countdown over its lower edge */
+.live-soon { position: relative; isolation: isolate; overflow: hidden; }
+.invitation .live-photo { position: absolute; inset: 0; z-index: -2; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+@media (max-width: 899px) {
+  .live-soon { align-content: end; }
+  .live-soon::before { content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: 110px; background: linear-gradient(transparent, rgb(30 14 4 / .78) 45%, rgb(30 14 4 / .92)); }
+  .live-soon .soon-badge { position: absolute; top: 10px; left: 10px; margin: 0; padding: 2px 12px; border-color: var(--gold-300); background: rgb(30 14 4 / .72); color: var(--cream-50); }
+  .live-soon .soon-label { grid-row: 3; }
+  .live-soon .live-countdown { grid-row: 4; }
+  .live-soon .soon-label, .live-soon .live-countdown span, .live-soon .live-countdown strong { color: var(--cream-50); }
+  .live-soon .live-countdown span + span { border-color: rgb(255 250 240 / .4); }
+}
+/* Desktop: the panel is too wide for a tall portrait, so it fills the left side and the countdown sits beside it */
+@media (min-width: 900px) {
+  .live-soon { grid-template-rows: auto auto auto; padding-left: calc(45% + 12px); padding-right: 12px; row-gap: 10px; }
+  .invitation .live-photo { width: 45%; object-position: 50% 57%; }
 }

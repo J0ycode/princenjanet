@@ -5,7 +5,7 @@ import { Cormorant_Garamond, EB_Garamond, Pinyon_Script } from "next/font/google
 import Envelope from "./envelope";
 import Countdown, { PinnedCountdown } from "./countdown";
 import { HeroEffects, Kasavu, StringLights } from "./effects";
-import { CoupleArt, LeafMealIcon, RingsIcon } from "./illustrations";
+import { LeafMealIcon, RingsIcon } from "./illustrations";
 import Music from "./music";
 import PhotoWheel from "./photo-wheel";
 import LiveActions from "./live-actions";
@@ -154,7 +154,10 @@ export default function Invitation() {
             </>
           ) : (
             <div className="live-soon">
-              <CoupleArt />
+              <picture>
+                <source type="image/avif" srcSet="/wedding/wheel/hug-640.avif" />
+                <img className="live-photo" src="/wedding/wheel/hug-640.webp" width={900} height={1824} alt="Illustration of Prince hugging Janat from behind, beside hanging green vines." loading="lazy" decoding="async" />
+              </picture>
               <p className="soon-badge">Coming soon</p>
               <p className="soon-label">Ceremony begins in</p>
               <Countdown label="Time until the live ceremony begins" />
